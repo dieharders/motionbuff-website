@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" role="img" aria-label="Four steps left to right: your pptx or odp file; your browser reads the slide words and speaker notes on your own computer; MotionBuff writes a plan you edit and approve; the plan is rendered as an mp4 video with captions.">
+  <title>What happens between your slide file and the finished video</title>
+
+  <!-- Four stages, left to right, drawn at the same size so no step reads as bigger than another.
+       The third panel is the one worth noticing: nothing is rendered until the plan is approved.
+
+       NOTE FOR EDITORS: this is XML, and a double hyphen is illegal inside an XML comment. An SVG
+       served as image/svg+xml is parsed strictly, so a malformed one fails to render outright
+       rather than degrading. articles.test.ts parses every referenced .svg for that reason. -->
+
+  <defs>
+    <linearGradient id="brand2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+
+    <style>
+      .panel { fill: #111726; stroke: #ffffff1f; stroke-width: 2; }
+      .rule { fill: #ffffff30; }
+      .rule-dim { fill: #ffffff1a; }
+      .step { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #22d3ee; font-size: 20px; font-weight: 700; letter-spacing: 0.14em; }
+      .hd { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #e2e8f0; font-size: 30px; font-weight: 600; }
+      .sub { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; font-size: 23px; }
+      .chip { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #cbd5e1; font-size: 21px; }
+      .arrow { stroke: #6366f1; stroke-width: 4; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="520" fill="#0a0e1a" />
+
+  <!-- ── 1. the file ───────────────────────────────────────────────────────── -->
+  <g transform="translate(48 120)">
+    <text class="step" x="0" y="0">STEP 1</text>
+    <rect class="panel" x="0" y="26" width="300" height="188" rx="14" />
+    <rect x="28" y="60" width="120" height="14" rx="7" fill="url(#brand2)" />
+    <rect class="rule" x="28" y="94" width="240" height="10" rx="5" />
+    <rect class="rule" x="28" y="116" width="216" height="10" rx="5" />
+    <rect class="rule-dim" x="28" y="138" width="170" height="10" rx="5" />
+    <rect x="28" y="170" width="96" height="10" rx="5" fill="#22d3ee" opacity="0.55" />
+    <text class="hd" x="0" y="262">Your slide file</text>
+    <text class="sub" x="0" y="298">.pptx or .odp</text>
+  </g>
+
+  <path class="arrow" d="M370 234 H424" />
+  <path class="arrow" d="M410 220 L426 234 L410 248" />
+
+  <!-- ── 2. read on your own computer ──────────────────────────────────────── -->
+  <g transform="translate(448 120)">
+    <text class="step" x="0" y="0">STEP 2</text>
+    <rect class="panel" x="0" y="26" width="300" height="188" rx="14" />
+    <!-- a browser chrome, because this step happens in the tab and nowhere else -->
+    <rect x="1" y="27" width="298" height="34" rx="13" fill="#ffffff0f" />
+    <circle cx="26" cy="44" r="5" fill="#ffffff3d" />
+    <circle cx="44" cy="44" r="5" fill="#ffffff3d" />
+    <circle cx="62" cy="44" r="5" fill="#ffffff3d" />
+    <text class="chip" x="28" y="102">Slide 1</text>
+    <rect class="rule" x="28" y="114" width="180" height="10" rx="5" />
+    <text class="chip" x="28" y="156">Speaker notes</text>
+    <rect x="28" y="168" width="220" height="10" rx="5" fill="#22d3ee" opacity="0.55" />
+    <text class="hd" x="0" y="262">Read in your browser</text>
+    <text class="sub" x="0" y="298">The file is never uploaded</text>
+  </g>
+
+  <path class="arrow" d="M770 234 H824" />
+  <path class="arrow" d="M810 220 L826 234 L810 248" />
+
+  <!-- ── 3. the plan you approve ───────────────────────────────────────────── -->
+  <g transform="translate(848 120)">
+    <text class="step" x="0" y="0">STEP 3</text>
+    <rect class="panel" x="0" y="26" width="300" height="188" rx="14" />
+    <g transform="translate(28 62)">
+      <circle cx="14" cy="14" r="14" fill="#7c3aed" />
+      <rect class="rule" x="40" y="9" width="150" height="10" rx="5" />
+      <rect class="rule-dim" x="204" y="9" width="40" height="10" rx="5" />
+
+      <circle cx="14" cy="58" r="14" fill="#6366f1" />
+      <rect class="rule" x="40" y="53" width="182" height="10" rx="5" />
+      <rect class="rule-dim" x="236" y="53" width="40" height="10" rx="5" />
+
+      <circle cx="14" cy="102" r="14" fill="#22d3ee" />
+      <rect class="rule" x="40" y="97" width="126" height="10" rx="5" />
+      <rect class="rule-dim" x="180" y="97" width="40" height="10" rx="5" />
+    </g>
+    <text class="hd" x="0" y="262">A plan you approve</text>
+    <text class="sub" x="0" y="298">Edit it before anything renders</text>
+  </g>
+
+  <path class="arrow" d="M1170 234 H1224" />
+  <path class="arrow" d="M1210 220 L1226 234 L1210 248" />
+
+  <!-- ── 4. the video ──────────────────────────────────────────────────────── -->
+  <g transform="translate(1248 120)">
+    <text class="step" x="0" y="0">STEP 4</text>
+    <rect x="0" y="26" width="300" height="188" rx="14" fill="#05070f" stroke="#ffffff2e" stroke-width="2" />
+    <circle cx="150" cy="106" r="38" fill="url(#brand2)" />
+    <path d="M140 88 L170 106 L140 124 Z" fill="#e8eaef" />
+    <rect x="84" y="158" width="132" height="11" rx="5.5" fill="#e8eaef" opacity="0.72" />
+    <rect x="24" y="190" width="252" height="6" rx="3" fill="#ffffff1f" />
+    <rect x="24" y="190" width="152" height="6" rx="3" fill="url(#brand2)" />
+    <text class="hd" x="0" y="262">An mp4 you keep</text>
+    <text class="sub" x="0" y="298">16:9, captions included</text>
+  </g>
+</svg>

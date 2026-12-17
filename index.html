@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- `?v=` because browsers cache favicons in a store of their own, separate from the HTTP
+         cache: Chrome keeps them in a Favicons database that survives a hard reload and ignores
+         the `Cache-Control: no-cache` the dev server already sends. Changing the URL is what
+         actually evicts the old mark. Bump the number whenever favicon.svg is redrawn. -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>MotionBuff | Video from a prompt, file, website for free!</title>
+    <meta
+      name="description"
+      content="Make custom, branded video content from a prompt, your files or a website, for free with your agent. Skip the timeline and ship video."
+    />
+    <!-- Paint the theme background on first parse — before the CSS bundle or app
+         JS loads — so loads/reloads don't flash white. #0a0e1a = navy-900. -->
+    <style>
+      html {
+        background-color: #0a0e1a;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <!-- Cloudflare Web Analytics is added by vite.config.ts, in production builds only. -->
+  </body>
+</html>

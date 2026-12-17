@@ -1,0 +1,228 @@
+<!doctype html>
+<!--
+  Source for `public/og.webp`: the 1200×630 share card behind `og:image` / `twitter:image`.
+
+  Not part of the build. The card is a fixed piece of art, so it is rendered by hand and committed:
+
+    node scripts/render-og.mjs og-image
+
+  Same frame as the article cards (`og/card.css`): artwork full-bleed, the lockup under a top veil,
+  the headline over a bottom scrim. The article cards full-bleed a hero image; this one builds its
+  artwork in place from real theme cover slides (`src/assets/theme-previews/`) fanned out on the
+  brand wash, so the card shows the kind of video the app actually makes.
+
+  "standard" and "professional" are left out of the fan on purpose: their sample subtitles contain
+  em dashes, and the card shouldn't carry copy the site no longer uses.
+
+  The copy is the hero's, verbatim. A share card that says something the page doesn't is worse
+  than no card.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MotionBuff | share card</title>
+    <meta name="og-output" content="og.webp" />
+    <link rel="stylesheet" href="og/card.css" />
+    <style>
+      /* The artwork: a violet → indigo → blue wash (the article heroes' backdrop) with a fan of
+         theme cover slides across the upper two thirds, where the scrim stays clear. */
+      .stage {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        background: radial-gradient(
+            700px 420px at 50% 30%,
+            rgba(255, 255, 255, 0.18),
+            transparent 70%
+          ),
+          linear-gradient(120deg, #7c3aed 0%, #6366f1 45%, #60a5fa 100%);
+      }
+
+      .slide {
+        position: absolute;
+        width: 400px;
+        aspect-ratio: 16 / 9;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 6px solid #0d1322;
+        box-shadow:
+          0 30px 60px -18px rgba(5, 7, 15, 0.7),
+          0 10px 24px rgba(5, 7, 15, 0.35);
+      }
+
+      .slide img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .s-creative {
+        left: 36px;
+        top: 112px;
+        transform: rotate(-9deg);
+      }
+      .s-block {
+        left: 790px;
+        top: 236px;
+        transform: rotate(8deg);
+      }
+      .s-capsule {
+        left: 770px;
+        top: 64px;
+        transform: rotate(5deg);
+      }
+      /* The front slide: the dark "future" theme, centred and largest, so the one slide that sits
+         closest to the site's own navy is the one the eye lands on. */
+      .s-future {
+        left: 330px;
+        top: 70px;
+        width: 520px;
+        transform: rotate(-2deg);
+        z-index: 1;
+      }
+
+      /* Player chrome over the front slide, so the card reads as VIDEO rather than as a deck:
+         a play button in the middle and a scrubber along the bottom. */
+      .player {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, transparent 55%, rgba(5, 7, 15, 0.75));
+      }
+
+      .play {
+        display: grid;
+        place-items: center;
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 10px 30px rgba(5, 7, 15, 0.55);
+      }
+
+      .play::after {
+        content: '';
+        margin-left: 7px;
+        border-style: solid;
+        border-width: 17px 0 17px 28px;
+        border-color: transparent transparent transparent #4f46e5;
+      }
+
+      .scrub {
+        position: absolute;
+        left: 18px;
+        right: 18px;
+        bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: #e2e8f0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .track {
+        position: relative;
+        flex: 1;
+        height: 5px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.25);
+      }
+
+      .track::before {
+        content: '';
+        position: absolute;
+        inset: 0 62% 0 0;
+        border-radius: 3px;
+        background: linear-gradient(90deg, #7c3aed, #67e8f9);
+      }
+
+      .track::after {
+        content: '';
+        position: absolute;
+        left: 38%;
+        top: 50%;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #fff;
+        transform: translate(-50%, -50%);
+      }
+
+      /* The current brand ramp: violet → indigo → bright teal (#67e8f9). card.css still carries
+         the older cyan for the article cards; these override it for this card only. */
+      .glow {
+        background: radial-gradient(
+            880px 600px at 6% 118%,
+            rgba(124, 58, 237, 0.62),
+            transparent 68%
+          ),
+          radial-gradient(1100px 680px at 54% 142%, rgba(99, 102, 241, 0.34), transparent 70%),
+          radial-gradient(720px 500px at 98% -16%, rgba(103, 232, 249, 0.22), transparent 66%);
+      }
+
+      .edge {
+        background: linear-gradient(90deg, #7c3aed, #6366f1, #67e8f9);
+      }
+
+      /* The hero's soft headline gradient (`.text-gradient` in index.css). */
+      h1 .gradient {
+        background: linear-gradient(90deg, #a5b4fc, #67e8f9);
+        -webkit-background-clip: text;
+        background-clip: text;
+      }
+
+      /* A touch larger than an article headline: this card carries five words, not ten. */
+      h1 {
+        font-size: 64px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="slide s-creative">
+        <img src="../src/assets/theme-previews/creative.webp" alt="" />
+      </div>
+      <div class="slide s-capsule">
+        <img src="../src/assets/theme-previews/capsule.webp" alt="" />
+      </div>
+      <div class="slide s-block">
+        <img src="../src/assets/theme-previews/block.webp" alt="" />
+      </div>
+      <div class="slide s-future">
+        <img src="../src/assets/theme-previews/future.webp" alt="" />
+        <div class="player">
+          <div class="play"></div>
+          <div class="scrub">
+            <span>0:34</span>
+            <div class="track"></div>
+            <span>1:30</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="veil"></div>
+    <div class="scrim"></div>
+    <div class="glow"></div>
+    <div class="edge"></div>
+
+    <div class="top">
+      <div class="lockup">
+        <img src="../public/favicon.svg" alt="" />
+        <span>MotionBuff</span>
+      </div>
+    </div>
+
+    <div class="content">
+      <h1>
+        Stop editing timelines.<br />
+        <span class="gradient">Start shipping video.</span>
+      </h1>
+      <p class="desc">
+        Make video content from a prompt or files. Download free, keep using forever.
+      </p>
+    </div>
+  </body>
+</html>

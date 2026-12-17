@@ -1,0 +1,34 @@
+{
+  "redirects": [
+    {
+      "source": "/download/windows",
+      "destination": "https://github.com/dieharders/motionbuff-website/releases/latest/download/MotionBuff-windows-x64-setup.exe",
+      "permanent": false
+    },
+    {
+      "source": "/download/mac",
+      "destination": "https://github.com/dieharders/motionbuff-website/releases/latest/download/MotionBuff-darwin-arm64.dmg",
+      "permanent": false
+    },
+    {
+      "source": "/download/mac-intel",
+      "destination": "https://github.com/dieharders/motionbuff-website/releases/latest/download/MotionBuff-darwin-x64.dmg",
+      "permanent": false
+    },
+    {
+      "source": "/download/linux",
+      "destination": "https://github.com/dieharders/motionbuff-website/releases/latest/download/motionbuff-linux-amd64.deb",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    { "source": "/privacy", "destination": "/privacy/index.html" },
+    { "source": "/terms", "destination": "/terms/index.html" },
+    { "source": "/platform", "destination": "/platform/index.html" },
+    { "source": "/platform/:slug", "destination": "/platform/:slug/index.html" },
+    { "source": "/solutions/:slug", "destination": "/solutions/:slug/index.html" },
+    { "source": "/resources", "destination": "/resources/index.html" },
+    { "source": "/resources/:slug", "destination": "/resources/:slug/index.html" },
+    { "source": "/(.+)", "destination": "/shell.html" }
+  ]
+}

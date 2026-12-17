@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  Share card for /resources/why-ai-slides-break-in-powerpoint.
+
+  The artwork is the article's own hero, full-bleed — see the header of `card.css` for why the card
+  is the hero rather than a diagram drawn for the card. Everything specific to this article is
+  below: the kicker, the headline, and one line taken from the article's `description:`.
+
+  Rendered by `node scripts/render-og.mjs`; the output path is the `og-output` meta below.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Why AI slides break in PowerPoint</title>
+    <meta name="og-output" content="media/resources/why-ai-slides-break-in-powerpoint/og.webp" />
+    <link rel="stylesheet" href="card.css" />
+  </head>
+  <body>
+    <img
+      class="hero"
+      src="../../public/media/resources/why-ai-slides-break-in-powerpoint/hero.webp"
+      alt=""
+    />
+    <div class="veil"></div>
+    <div class="scrim"></div>
+    <div class="glow"></div>
+    <div class="edge"></div>
+
+    <div class="top">
+      <div class="lockup">
+        <!-- The mark itself rather than a copy of its shape: the extruded mark is far too much
+             geometry to keep in sync by hand across five cards. `card.css` sizes it. -->
+        <img src="../../public/favicon.svg" alt="" />
+        <span>MotionBuff</span>
+      </div>
+      <div class="kicker">Export issues</div>
+    </div>
+
+    <div class="content">
+      <h1>
+        Why do AI slides<br />
+        <span class="gradient">break in PowerPoint?</span>
+      </h1>
+      <p class="desc">
+        Fonts swap, text runs off the slide, and the motion is gone. Here's why, and what to do
+        instead.
+      </p>
+    </div>
+  </body>
+</html>

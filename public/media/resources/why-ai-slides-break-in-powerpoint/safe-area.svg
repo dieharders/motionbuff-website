@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="The 1920 by 1080 frame with its safe area marked: 102 pixels at the top, 96 at each side, 216 at the bottom, and the caption rail 78 pixels above the base.">
+  <title>The MotionBuff safe area, drawn on a 1920 × 1080 frame</title>
+
+  <!-- Authored at the design canvas (1920x1080) so every number in the drawing is the real one:
+       the three insets are the safe-top, safe-side and safe-bottom custom properties in
+       packages/library/src/components/themes/safe-area.css, resolved at a 16px root.
+
+       NOTE FOR EDITORS: this is XML, and a double hyphen is illegal inside an XML comment — so
+       the CSS property names cannot be written here with their leading dashes. An SVG served as
+       image/svg+xml is parsed strictly, so getting that wrong doesn't degrade, it fails to
+       render. (`articles.test.ts` parses every referenced .svg for exactly this reason.) -->
+
+  <defs>
+    <style>
+      .lbl { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; }
+      .num { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #22d3ee; }
+      .hd  { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #e2e8f0; }
+      .tick { stroke: #22d3ee; stroke-width: 3; }
+    </style>
+  </defs>
+
+  <!-- the frame -->
+  <rect x="0" y="0" width="1920" height="1080" fill="#0a0e1a" />
+  <rect x="1.5" y="1.5" width="1917" height="1077" fill="none" stroke="#ffffff26" stroke-width="3" />
+
+  <!-- the safe area: every theme's body box -->
+  <rect x="96" y="102" width="1728" height="762" fill="#22d3ee" fill-opacity="0.045"
+        stroke="#22d3ee" stroke-width="3" stroke-dasharray="14 10" />
+
+  <!-- top inset -->
+  <line x1="360" y1="0" x2="360" y2="102" class="tick" />
+  <line x1="344" y1="1.5" x2="376" y2="1.5" class="tick" />
+  <line x1="344" y1="100.5" x2="376" y2="100.5" class="tick" />
+  <text x="396" y="52" class="num" font-size="30">102px</text>
+  <text x="396" y="90" class="lbl" font-size="26">--safe-top: 6.375rem</text>
+
+  <!-- side inset -->
+  <line x1="0" y1="470" x2="96" y2="470" class="tick" />
+  <line x1="1.5" y1="454" x2="1.5" y2="486" class="tick" />
+  <line x1="94.5" y1="454" x2="94.5" y2="486" class="tick" />
+  <text x="128" y="462" class="num" font-size="30">96px</text>
+  <text x="128" y="500" class="lbl" font-size="26">--safe-side: 6rem</text>
+
+  <!-- bottom inset -->
+  <line x1="360" y1="864" x2="360" y2="1080" class="tick" />
+  <line x1="344" y1="865.5" x2="376" y2="865.5" class="tick" />
+  <line x1="344" y1="1078.5" x2="376" y2="1078.5" class="tick" />
+  <text x="396" y="928" class="num" font-size="30">216px</text>
+  <text x="396" y="966" class="lbl" font-size="26">--safe-bottom: 13.5rem</text>
+
+  <!-- caption rail, which is what the bottom inset exists to clear -->
+  <line x1="96" y1="1002" x2="1824" y2="1002" stroke="#a78bfa" stroke-width="3" stroke-dasharray="8 8" />
+  <text x="1824" y="1046" class="lbl" font-size="26" text-anchor="end" fill="#a78bfa">caption rail · 4.875rem above the base</text>
+
+  <!-- what the reader is looking at -->
+  <text x="160" y="640" class="hd" font-size="58" font-weight="600">The frame every theme lays out inside</text>
+  <text x="160" y="700" class="lbl" font-size="30">1920 × 1080 — or 120rem × 67.5rem, which is the same box at 1280 × 720.</text>
+  <text x="160" y="748" class="lbl" font-size="30">Nothing overrides these three values, so a title lands in the same place on every slide.</text>
+</svg>

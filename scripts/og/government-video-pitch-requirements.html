@@ -1,0 +1,50 @@
+<!doctype html>
+<!--
+  Share card for /resources/government-video-pitch-requirements.
+
+  The artwork is the article's own hero, full-bleed — see the header of `card.css` for why the card
+  is the hero rather than a diagram drawn for the card. Everything specific to this article is
+  below: the kicker, the headline, and one line taken from the article's `description:`.
+
+  Rendered by `node scripts/render-og.mjs`; the output path is the `og-output` meta below.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Gov & DoD transition to video, not white papers for proposals</title>
+    <meta name="og-output" content="media/resources/government-video-pitch-requirements/og.webp" />
+    <link rel="stylesheet" href="card.css" />
+  </head>
+  <body>
+    <img
+      class="hero"
+      src="../../public/media/resources/government-video-pitch-requirements/hero.webp"
+      alt=""
+    />
+    <div class="veil"></div>
+    <div class="scrim"></div>
+    <div class="glow"></div>
+    <div class="edge"></div>
+
+    <div class="top">
+      <div class="lockup">
+        <!-- The mark itself rather than a copy of its shape: the extruded mark is far too much
+             geometry to keep in sync by hand across five cards. `card.css` sizes it. -->
+        <img src="../../public/favicon.svg" alt="" />
+        <span>MotionBuff</span>
+      </div>
+      <div class="kicker">Govcon</div>
+    </div>
+
+    <div class="content">
+      <h1>
+        Government and DoD<br />
+        <span class="gradient">transition to video</span>
+      </h1>
+      <p class="desc">
+        Tradewinds, IARPA and DevX Autonomy take a short video instead of a long white paper, opening
+        a funding path for small businesses.
+      </p>
+    </div>
+  </body>
+</html>

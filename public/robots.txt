@@ -1,0 +1,43 @@
+# Allow all crawlers
+User-agent: *
+Allow: /
+
+# ---------------------------------------------------------------------------------------------
+# AI crawlers and retrieval agents — explicitly welcome, so the marketing pages and the content
+# sections (/platform, /solutions, /resources) can ground an answer. Google-Extended is the one
+# that matters most: it governs whether our content can be used to ground Gemini and AI Overviews,
+# and that is a SEPARATE decision from ordinary Google indexing (which Googlebot, in the wildcard
+# group above, already covers).
+#
+# A crawler obeys exactly one group, the most specific one that names it, and ignores the rest.
+# If a Disallow is ever added to the wildcard group, repeat it in every group below too.
+# ---------------------------------------------------------------------------------------------
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: https://motionbuff.openbrew.ai/sitemap.xml

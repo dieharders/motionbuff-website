@@ -1,0 +1,209 @@
+/*
+  The shared frame every article share card is drawn in. `scripts/render-og.mjs` renders them.
+
+  THE CARD IS THE ARTICLE'S HERO IMAGE. Each card full-bleeds the same
+  `public/media/resources/<slug>/hero.webp` the article page opens with, so the picture a reader
+  recognises from the page is the picture that unfurls in Slack. It replaced a set of bespoke
+  diagrams — a rubric bar, a pair of slide frames — which were legible at full size and mud at the
+  ~360px an unfurl actually renders, and which had to be kept in agreement with the article by hand.
+
+  The ratios were made for each other: a hero is 999×520 (1.921) and a card is 1200×630 (1.905), so
+  `object-fit: cover` scales the hero to the card's width and loses about five pixels of height.
+  Nothing is cropped in any way a reader would notice.
+
+  Everything else is text laid over it — the lockup and kicker under a top veil, the headline and
+  one line of description over a bottom scrim. The scrim is what makes white text safe over artwork
+  nobody vetted for contrast, so it is deliberately heavy at the base. A hero's subject sits in the
+  middle of its frame (these are 3D product renders on a flat wash), which is why the text is pinned
+  to the bottom and the veil kept shallow: between them they darken the margins and leave the
+  subject alone.
+
+  Colours are the app's own tokens, copied from `src/index.css` (navy-950 #05070f, navy-900
+  #0a0e1a, brand-from/via/to) so a card and the page it links to are the same picture.
+
+  Loaded over `file://` by headless Chrome, which allows a stylesheet and an image alongside the
+  document (it is `fetch` that is blocked there, not a `<link>` or an `<img>`).
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 44px 64px 54px;
+  /* Only ever seen if a hero fails to load, in which case the card is still a legible dark card
+     rather than white text on white. */
+  background-color: #0a0e1a;
+  color: #e8eaef;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The article's hero, edge to edge. */
+.hero {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Top veil: enough to hold the lockup and the kicker over a bright hero, shallow enough to stop
+   above the subject. */
+.veil {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 200px;
+  background: linear-gradient(180deg, rgba(5, 7, 15, 0.74), rgba(5, 7, 15, 0.32) 54%, transparent);
+}
+
+/* Bottom scrim: transparent where the subject is, solid navy where the type is. It stays near-clear
+   through its first third and then turns over quickly, which is what keeps the hero's colour rather
+   than washing the whole lower half to grey. The type carries a shadow of its own (below) so the
+   ramp doesn't have to be opaque by the time it reaches the headline. */
+.scrim {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 76%;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 7, 15, 0) 0%,
+    rgba(5, 7, 15, 0.14) 25%,
+    rgba(5, 7, 15, 0.54) 45%,
+    rgba(5, 7, 15, 0.95) 70%,
+    #05070f 90%
+  );
+}
+
+/* The landing page's wash — violet up from the bottom-left, cyan down from the top-right — laid
+   back over the scrim so the base of the card is brand navy rather than a black bar.
+
+   `screen` is what makes it safe on artwork nobody vetted: it lightens in proportion to how dark
+   the backdrop already is, so the near-black under the type takes the full violet while the hero,
+   which is bright, barely registers it. A normally-composited wash would have tinted the
+   illustration instead — the one thing the card is here to show. It sits above the scrim and below
+   the type, both of which are painted after it in document order. */
+.glow {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+  background: radial-gradient(880px 600px at 6% 118%, rgba(124, 58, 237, 0.62), transparent 68%),
+    radial-gradient(1100px 680px at 54% 142%, rgba(99, 102, 241, 0.34), transparent 70%),
+    radial-gradient(720px 500px at 98% -16%, rgba(34, 211, 238, 0.24), transparent 66%);
+}
+
+/* A hairline of the brand ramp along the top edge, so the card reads as ours at thumbnail size
+   where the copy is unreadable. */
+.edge {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, #7c3aed, #6366f1, #22d3ee);
+}
+
+.top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* `public/favicon.svg`, loaded as an image rather than pasted in as markup — see the card HTML.
+   46 rather than the 38 the old flat mark used: the extruded mark is tilted, so its tile spans
+   only 0.83 of the viewBox (the rest is the room the rotated corners need), and 38 ÷ 0.83 is what
+   keeps the tile the same size on the card as before. */
+.lockup img {
+  width: 46px;
+  height: 46px;
+}
+
+.lockup span {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+/* The kicker chip from `ArticleView`: same pill, same cyan, same tracking. Its fill is darkened
+   from the app's, because on the page it sits on navy and here it sits on the hero. */
+.kicker {
+  border: 1px solid rgba(34, 211, 238, 0.42);
+  border-radius: 999px;
+  background: rgba(5, 7, 15, 0.55);
+  padding: 7px 16px;
+  color: #22d3ee;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.content {
+  position: relative;
+}
+
+/* The shadow is a wide, soft pool of the background colour rather than a drop shadow — it does not
+   read as an effect, it just guarantees the letterforms separate wherever the hero happens to put
+   something pale behind them. */
+h1 {
+  font-size: 54px;
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.03em;
+  color: #fff;
+  text-shadow: 0 2px 28px rgba(5, 7, 15, 0.85);
+}
+
+/* The descender on "g" and "p" clips against the gradient's box without the padding swap.
+   `background-clip: text` paints the ramp at the element's background layer, which is UNDER the
+   text shadow — so h1's shadow lands on top of the gradient and turns it to mud. The line gets a
+   `drop-shadow` instead, which filters the composited result and so falls outside the letterforms
+   where it belongs. */
+h1 .gradient {
+  display: inline-block;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  background: linear-gradient(90deg, #a855f7, #6366f1, #22d3ee);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 2px 16px rgba(5, 7, 15, 0.8));
+}
+
+/* One or two lines, in the article's own words. Held short of the right edge so it always breaks
+   where the card is at its darkest. */
+.desc {
+  margin-top: 18px;
+  max-width: 930px;
+  font-size: 25px;
+  line-height: 1.42;
+  color: #cbd5e1;
+  text-shadow: 0 2px 20px rgba(5, 7, 15, 0.8);
+}

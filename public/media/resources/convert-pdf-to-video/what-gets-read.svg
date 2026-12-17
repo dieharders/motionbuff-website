@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 520" width="1600" height="520" role="img" aria-label="A PDF forks into two paths. The words on each page go into the prompt box and on to a plan and a video. A picture of each page is captured and shown to you to check, and goes no further: the captures are not placed in the video.">
+  <title>What a PDF gives you: text that becomes the prompt, and a picture of every page</title>
+
+  <!--
+    ONE SOURCE, TWO OUTPUTS, and only one of them continues. The fork is the point of the
+    drawing: the top lane runs all the way to a video, the bottom lane stops at a dashed end
+    because page captures are shown to the user and go nowhere else today. Draw them as equals
+    and the reader assumes the pictures end up in the video, which is the exact thing this
+    figure exists to correct.
+
+    NOTE FOR EDITORS: this is XML, and a double hyphen is illegal inside an XML comment. An SVG
+    served as image/svg+xml is parsed strictly, so a malformed one fails to render outright
+    rather than degrading. articles.test.ts parses every referenced .svg for that reason.
+  -->
+
+  <defs>
+    <linearGradient id="brandpdf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#22d3ee" />
+    </linearGradient>
+
+    <style>
+      .panel { fill: #111726; stroke: #ffffff1f; stroke-width: 2; }
+      .card { fill: #111726; stroke: #ffffff1f; stroke-width: 2; }
+      .card-back { fill: #111726; stroke: #ffffff14; stroke-width: 2; }
+      .thumb { fill: #0f1524; stroke: #ffffff26; stroke-width: 2; }
+      .rule { fill: #ffffff30; }
+      .rule-dim { fill: #ffffff1a; }
+      .hd { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #e2e8f0; font-size: 28px; font-weight: 600; }
+      .sub { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #94a3b8; font-size: 21px; }
+      .chip { font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #cbd5e1; font-size: 20px; }
+      .arrow { stroke: #6366f1; stroke-width: 4; fill: none; }
+      .dead { stroke: #ffffff2e; stroke-width: 4; fill: none; stroke-dasharray: 6 8; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="520" fill="#0a0e1a" />
+
+  <!-- the file: a stack of pages rather than a panel, because a stack already says PDF -->
+  <g>
+    <rect class="card-back" x="112" y="150" width="170" height="196" rx="10" />
+    <rect class="card-back" x="96" y="170" width="170" height="196" rx="10" />
+    <rect class="card" x="80" y="190" width="170" height="196" rx="10" />
+    <rect x="104" y="216" width="90" height="12" rx="6" fill="url(#brandpdf)" />
+    <rect class="rule" x="104" y="246" width="122" height="9" rx="4.5" />
+    <rect class="rule" x="104" y="266" width="104" height="9" rx="4.5" />
+    <!-- a figure sitting in the page, which is the part text extraction cannot carry -->
+    <rect class="rule-dim" x="104" y="290" width="122" height="42" rx="6" />
+    <rect class="rule" x="104" y="346" width="80" height="9" rx="4.5" />
+    <text class="hd" x="48" y="424">Your PDF</text>
+    <text class="sub" x="48" y="458">up to 300 pages</text>
+  </g>
+
+  <!-- the fork -->
+  <path class="arrow" d="M290 268 C 330 268 330 130 372 130" />
+  <path class="arrow" d="M356 116 L374 130 L356 144" />
+  <path class="arrow" d="M290 268 C 330 268 330 386 372 386" />
+  <path class="arrow" d="M356 372 L374 386 L356 400" />
+
+  <!-- top lane: the words -->
+  <g>
+    <rect class="panel" x="408" y="56" width="340" height="148" rx="14" />
+    <text class="chip" x="436" y="96">Page 1</text>
+    <rect class="rule" x="436" y="108" width="240" height="10" rx="5" />
+    <rect class="rule" x="436" y="126" width="198" height="10" rx="5" />
+    <text class="chip" x="436" y="166">Page 2</text>
+    <rect class="rule" x="436" y="178" width="220" height="10" rx="5" />
+    <text class="hd" x="408" y="240">Its words</text>
+  </g>
+
+  <path class="arrow" d="M766 130 H 806" />
+  <path class="arrow" d="M792 116 L810 130 L792 144" />
+
+  <g>
+    <rect class="panel" x="828" y="56" width="340" height="148" rx="14" />
+    <rect x="856" y="84" width="284" height="92" rx="10" fill="#0a0e1a" stroke="#ffffff26" stroke-width="2" />
+    <rect class="rule" x="878" y="108" width="200" height="10" rx="5" />
+    <rect class="rule" x="878" y="128" width="164" height="10" rx="5" />
+    <rect x="878" y="148" width="76" height="10" rx="5" fill="#22d3ee" opacity="0.55" />
+    <rect x="962" y="144" width="3" height="18" fill="#22d3ee" />
+    <text class="hd" x="828" y="240">Into your prompt</text>
+  </g>
+
+  <path class="arrow" d="M1186 130 H 1226" />
+  <path class="arrow" d="M1212 116 L1230 130 L1212 144" />
+
+  <g>
+    <rect x="1248" y="56" width="304" height="148" rx="14" fill="#05070f" stroke="#ffffff2e" stroke-width="2" />
+    <circle cx="1400" cy="120" r="30" fill="url(#brandpdf)" />
+    <path d="M1392 106 L1414 120 L1392 134 Z" fill="#e8eaef" />
+    <rect x="1288" y="172" width="224" height="6" rx="3" fill="#ffffff1f" />
+    <rect x="1288" y="172" width="132" height="6" rx="3" fill="url(#brandpdf)" />
+    <text class="hd" x="1248" y="240">A plan, then a video</text>
+  </g>
+
+  <!-- bottom lane: a picture of every page -->
+  <g>
+    <rect class="panel" x="408" y="312" width="340" height="148" rx="14" />
+    <g>
+      <rect class="thumb" x="436" y="332" width="88" height="110" rx="8" />
+      <rect class="rule" x="450" y="352" width="52" height="7" rx="3.5" />
+      <rect class="rule" x="450" y="368" width="60" height="7" rx="3.5" />
+      <rect class="rule-dim" x="450" y="384" width="60" height="40" rx="4" />
+    </g>
+    <g>
+      <rect class="thumb" x="542" y="332" width="88" height="110" rx="8" />
+      <rect class="rule" x="556" y="352" width="60" height="7" rx="3.5" />
+      <rect class="rule-dim" x="556" y="368" width="60" height="56" rx="4" />
+    </g>
+    <!-- the third is a scan: all picture, no text layer -->
+    <g>
+      <rect class="thumb" x="648" y="332" width="88" height="110" rx="8" />
+      <rect class="rule-dim" x="662" y="352" width="60" height="72" rx="4" />
+    </g>
+    <text class="hd" x="408" y="496">Every page, captured</text>
+  </g>
+
+  <path class="arrow" d="M766 386 H 806" />
+  <path class="arrow" d="M792 372 L810 386 L792 400" />
+
+  <g>
+    <rect class="panel" x="828" y="312" width="340" height="148" rx="14" />
+    <rect class="thumb" x="856" y="332" width="88" height="110" rx="8" />
+    <rect class="rule" x="870" y="352" width="52" height="7" rx="3.5" />
+    <rect class="rule-dim" x="870" y="368" width="60" height="56" rx="4" />
+    <!-- an eye, because these exist to be looked at and nothing more -->
+    <path d="M984 386 C 1012 352 1064 352 1092 386 C 1064 420 1012 420 984 386 Z" fill="none" stroke="#22d3ee" stroke-width="4" />
+    <circle cx="1038" cy="386" r="13" fill="#22d3ee" />
+    <text class="hd" x="828" y="496">Yours to check</text>
+  </g>
+
+  <!-- the bottom lane stops here, on purpose -->
+  <path class="dead" d="M1186 386 H 1224" />
+  <rect x="1228" y="372" width="5" height="28" rx="2.5" fill="#ffffff2e" />
+  <text class="sub" x="1256" y="378">They do not go</text>
+  <text class="sub" x="1256" y="406">into the video.</text>
+</svg>
